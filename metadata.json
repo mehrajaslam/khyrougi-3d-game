@@ -1,0 +1,6 @@
+{
+  "name": "Kyorugi 3D",
+  "description": "Competitive 3D Taekwondo Kyorugi sports simulation with Three.js WebGL arena, articulated athletes, official WT-style scoring rules, and adaptive AI opponents.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
