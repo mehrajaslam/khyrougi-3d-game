@@ -351,6 +351,346 @@
       35% { opacity: 1; transform: translate(-50%, -62%) scale(1.0); }
       100% { opacity: 0; transform: translate(-50%, -135%) scale(0.92); }
     }
+
+    /* Browser / Netlify Standalone UI (only active when running outside Android WebView) */
+    #web-shell { display: none; }
+    body.web-standalone #web-shell {
+      display: block;
+      --ws-bg: rgba(11, 18, 34, 0.90);
+      --ws-card: rgba(16, 24, 41, 0.92);
+      --ws-border: rgba(56, 82, 132, 0.6);
+      --ws-text: #f4f7ff;
+      --ws-muted: #9fb0cf;
+      --ws-chip: rgba(23, 33, 56, 0.95);
+    }
+    body.web-standalone.web-bright #web-shell {
+      --ws-bg: rgba(243, 246, 252, 0.88);
+      --ws-card: rgba(255, 255, 255, 0.94);
+      --ws-border: rgba(180, 198, 226, 0.95);
+      --ws-text: #0f172a;
+      --ws-muted: #475569;
+      --ws-chip: rgba(232, 239, 251, 0.95);
+    }
+    body.web-standalone .hidden { display: none !important; }
+    body.web-standalone .ws-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      pointer-events: none;
+    }
+    body.web-standalone .ws-home {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      pointer-events: auto;
+      background: linear-gradient(180deg, rgba(6, 9, 19, 0.45), rgba(6, 9, 19, 0.78));
+    }
+    body.web-standalone.web-bright .ws-home {
+      background: linear-gradient(180deg, rgba(219, 234, 254, 0.42), rgba(243, 246, 252, 0.78));
+    }
+    body.web-standalone .ws-card {
+      background: var(--ws-card);
+      border: 1px solid var(--ws-border);
+      border-radius: 20px;
+      color: var(--ws-text);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      pointer-events: auto;
+    }
+    body.web-standalone .ws-home-card {
+      width: min(94vw, 620px);
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    body.web-standalone .ws-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    body.web-standalone .ws-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    body.web-standalone .ws-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 2px solid #ffb800;
+      object-fit: cover;
+    }
+    body.web-standalone .ws-title { font-size: 20px; font-weight: 900; letter-spacing: 0.03em; }
+    body.web-standalone .ws-sub { font-size: 12px; color: var(--ws-muted); font-weight: 600; }
+    body.web-standalone .ws-theme-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--ws-chip);
+      border: 1px solid var(--ws-border);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    body.web-standalone .ws-theme-pill input { display: none; }
+    body.web-standalone .ws-slider {
+      position: relative;
+      width: 36px;
+      height: 20px;
+      border-radius: 999px;
+      background: #1565ff;
+      transition: background 0.2s;
+    }
+    body.web-standalone .ws-slider::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.2s;
+    }
+    body.web-standalone .ws-theme-pill input:checked + .ws-slider { background: #ffb800; }
+    body.web-standalone .ws-theme-pill input:checked + .ws-slider::after { transform: translateX(16px); }
+    body.web-standalone .ws-hero-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--ws-chip);
+      border: 1px solid var(--ws-border);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    body.web-standalone .ws-corner.blue { color: #3b82f6; }
+    body.web-standalone .ws-corner.red { color: #ff4d5e; }
+    body.web-standalone .ws-vs { color: #ffb800; font-weight: 900; }
+    body.web-standalone .ws-section { display: flex; flex-direction: column; gap: 6px; }
+    body.web-standalone .ws-split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    body.web-standalone .ws-label { font-size: 11px; font-weight: 800; color: var(--ws-muted); letter-spacing: 0.05em; }
+    body.web-standalone .ws-chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    body.web-standalone .ws-chip {
+      border: 1px solid var(--ws-border);
+      background: var(--ws-chip);
+      color: var(--ws-text);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    body.web-standalone .ws-chip.active { background: #1565ff; border-color: #60a5fa; color: #fff; }
+    body.web-standalone .ws-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    body.web-standalone .ws-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      color: #fff;
+    }
+    body.web-standalone .ws-btn.primary { background: #1565ff; }
+    body.web-standalone .ws-btn.secondary { background: #059669; }
+    body.web-standalone .ws-btn.gold { background: #d97706; }
+    body.web-standalone .ws-btn.danger { background: #dc2626; }
+    body.web-standalone .ws-hint {
+      font-size: 11px;
+      color: var(--ws-muted);
+      text-align: center;
+      line-height: 1.4;
+    }
+    body.web-standalone .ws-match-bar {
+      position: fixed;
+      top: 106px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(96vw, 760px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+    body.web-standalone .ws-bar-left, body.web-standalone .ws-bar-right {
+      display: flex;
+      gap: 6px;
+      pointer-events: auto;
+    }
+    body.web-standalone .ws-mini-btn {
+      background: var(--ws-card);
+      color: var(--ws-text);
+      border: 1px solid var(--ws-border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    body.web-standalone .ws-mini-btn.active,
+    body.web-standalone .ws-mini-btn.accent {
+      background: #1565ff;
+      color: #fff;
+      border-color: #60a5fa;
+    }
+    body.web-standalone .ws-joystick {
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      width: 126px;
+      height: 126px;
+      border-radius: 50%;
+      background: var(--ws-bg);
+      border: 2px solid rgba(96, 165, 250, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+      touch-action: none;
+    }
+    body.web-standalone .ws-joystick-knob {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(21, 101, 255, 0.85);
+      border: 2px solid #fff;
+      pointer-events: none;
+    }
+    body.web-standalone .ws-combat-pad {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      pointer-events: auto;
+    }
+    body.web-standalone .ws-pad-row { display: flex; gap: 8px; }
+    body.web-standalone .ws-act {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--ws-bg);
+      color: var(--ws-text);
+      border: 2px solid #3b82f6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 900;
+      cursor: pointer;
+      touch-action: none;
+    }
+    body.web-standalone .ws-act small { font-size: 8px; opacity: 0.8; }
+    body.web-standalone .ws-act.gold { border-color: #ffb800; }
+    body.web-standalone .ws-act.red { border-color: #ff2e43; }
+    body.web-standalone .ws-act.green { border-color: #10b981; }
+    body.web-standalone .ws-act.slate { border-color: #94a3b8; }
+    body.web-standalone .ws-act.guard.held { background: #1565ff; color: #fff; border-color: #fff; }
+    body.web-standalone .ws-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      background: rgba(5, 9, 20, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    body.web-standalone .ws-modal-card {
+      width: min(94vw, 520px);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    body.web-standalone .ws-modal-card.small { width: min(92vw, 360px); }
+    body.web-standalone .ws-modal-head { display: flex; justify-content: space-between; align-items: center; }
+    body.web-standalone .ws-modal-title { font-size: 18px; font-weight: 900; }
+    body.web-standalone .ws-modal-title.center { text-align: center; }
+    body.web-standalone .ws-modal-sub { font-size: 12px; color: #ffb800; font-weight: 700; }
+    body.web-standalone .ws-guide-grid { display: grid; gap: 8px; font-size: 12px; }
+    body.web-standalone .ws-guide-box {
+      background: var(--ws-chip);
+      border: 1px solid var(--ws-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    body.web-standalone .ws-g-title { font-size: 11px; font-weight: 900; color: #60a5fa; margin-bottom: 2px; }
+    body.web-standalone .ws-modal-stack { display: flex; flex-direction: column; gap: 10px; }
+    body.web-standalone .ws-result-summary { text-align: center; font-size: 13px; color: var(--ws-muted); }
+    body.web-standalone .ws-showcase {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px;
+    }
+    body.web-standalone .ws-showcase-top {
+      width: min(95vw, 740px);
+      margin: 0 auto;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    body.web-standalone .ws-sc-title-wrap { flex: 1; text-align: center; }
+    body.web-standalone .ws-sc-korean { font-size: 18px; font-weight: 900; color: #ffb800; }
+    body.web-standalone .ws-sc-english { font-size: 12px; font-weight: 700; }
+    body.web-standalone .ws-sc-tip { font-size: 12px; color: var(--ws-muted); text-align: center; }
+    body.web-standalone .ws-showcase-deck {
+      width: min(96vw, 740px);
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      pointer-events: auto;
+    }
+    body.web-standalone .ws-sc-chip {
+      flex: 0 0 auto;
+      min-width: 136px;
+      background: var(--ws-card);
+      color: var(--ws-text);
+      border: 1px solid var(--ws-border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      cursor: pointer;
+    }
+    body.web-standalone .ws-sc-chip.active { border-color: #ffb800; background: rgba(21, 101, 255, 0.25); }
+    body.web-standalone .ws-sc-chip small { font-size: 10px; color: #ffb800; font-weight: 800; }
+    body.web-standalone .ws-sc-chip b { font-size: 12px; }
+    body.web-standalone .ws-sc-chip span { font-size: 11px; color: var(--ws-muted); }
+    @media (max-width: 560px) {
+      body.web-standalone .ws-split, body.web-standalone .ws-actions { grid-template-columns: 1fr; }
+      body.web-standalone .ws-act { width: 52px; height: 52px; font-size: 9px; }
+      body.web-standalone .ws-joystick { width: 108px; height: 108px; left: 10px; bottom: 10px; }
+      body.web-standalone .ws-combat-pad { right: 10px; bottom: 10px; }
+    }
   </style>
   <script type="importmap">
     {
@@ -436,6 +776,7 @@
   </header>
 
   <div id="callout-layer"></div>
+  <div id="web-shell"></div>
   <script type="module" src="./engine/main.js"></script>
 </body>
 </html>

@@ -6,6 +6,9 @@ import { FighterController, TECHNIQUES, TECHNIQUE_LIST } from './animations.js';
 import { CombatRulesEngine } from './combat_rules.js';
 import { AdaptiveAIOpponent } from './ai_engine.js';
 import { soundEngine } from './audio.js';
+import { initWebUi } from './web_ui.js';
+
+const webUi = initWebUi();
 
 const canvas = document.getElementById('viewport');
 const calloutLayer = document.getElementById('callout-layer');
@@ -368,7 +371,6 @@ function updateDomHud() {
 
 function emitBridgeState(force = false) {
   updateDomHud();
-  if (!window.AndroidBridge || typeof window.AndroidBridge.onMatchState !== 'function') return;
   const payload = {
     matchMode,
     matchPhase,
@@ -407,6 +409,8 @@ function emitBridgeState(force = false) {
     showcaseSpeed: showcaseState.speed,
     showcaseAutoCycle: showcaseState.autoCycle,
   };
+  webUi.sync(payload);
+  if (!window.AndroidBridge || typeof window.AndroidBridge.onMatchState !== 'function') return;
   try {
     window.AndroidBridge.onMatchState(JSON.stringify(payload));
   } catch (_) {}
